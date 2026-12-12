@@ -113,7 +113,9 @@ Human-mode before/after:
 | `` `code` ``, fences, `> quote` | unchanged |
 
 Slack-native tokens you write by hand (`<@U…>`, `<#C…\|name>`, `<!here>`, `<url\|label>`, `•` bullets)
-pass through untouched in both modes. `--raw` skips rendering entirely; `--preview` prints the
+pass through untouched in both modes. In bot mode `&`, `<` and `>` are escaped only where Slack decodes
+them (mrkdwn); list items, inline code and code blocks go out as `rich_text`, shown exactly as written,
+and the echo's `shows` list is what the reader will see. `--raw` skips rendering entirely; `--preview` prints the
 rendering without saving a draft. See `specs/behaviors/mrkdwn.md`. `--no-unfurl` posts without
 link/media previews (for a message that is a list of titled links); on `edit` it removes the previews
 an earlier post already carries.
