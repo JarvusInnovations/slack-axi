@@ -51,7 +51,7 @@ its own decision about a block type that can carry a mention. Human mode's `<wor
       cases, the two reported cases verbatim (generic names), token elements, the fallback text,
       `shows`, and human mode.
 - [x] `bun run lint`, `typecheck`, `test` clean against a local build of the fork's PR branch.
-- [ ] `@jarvus/mack` released with the fix; dependency bumped; CI green on this PR.
+- [x] `@jarvus/mack` released with the fix; dependency bumped; CI green on this PR.
 - [ ] Live check (not run): one bot-mode post to a test DM containing the matrix.
 
 ## Risks / unknowns
