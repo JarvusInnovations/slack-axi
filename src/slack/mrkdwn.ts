@@ -31,6 +31,25 @@ export function restoreSlackTokens(text: string, tokens: string[]): string {
 }
 
 /**
+ * Split text at protected-token placeholders: strings for the text between them, and the original
+ * token for each placeholder, in order.
+ */
+export function splitOnTokens(
+  text: string,
+  tokens: string[],
+): Array<{ text: string } | { token: string }> {
+  const parts: Array<{ text: string } | { token: string }> = [];
+  let last = 0;
+  for (const m of text.matchAll(PLACEHOLDER_RE)) {
+    if (m.index > last) parts.push({ text: text.slice(last, m.index) });
+    parts.push({ token: tokens[Number(m[1])] ?? "" });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
+}
+
+/**
  * Render Markdown to mrkdwn text. Pure. Trailing newline from the stringifier is trimmed; interior
  * structure (paragraph breaks, list nesting, code fences) is preserved.
  */
