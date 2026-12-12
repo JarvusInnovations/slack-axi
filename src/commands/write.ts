@@ -19,7 +19,7 @@ import {
   resolveMode,
   type Session,
 } from "../session.js";
-import { blocksText, renderBlocks, summarizeBlocks } from "../slack/blocks.js";
+import { blockDisplay, blocksText, renderBlocks, summarizeBlocks } from "../slack/blocks.js";
 import { allCachedUsers, ensureUsersByIds } from "../slack/cache.js";
 import {
   type Attachment,
@@ -179,7 +179,14 @@ export async function renderOutgoing(
 export function describeOutgoing(mode: Mode, out: Outgoing, raw: boolean): Record<string, unknown> {
   if (raw) return { mode, raw: true, text: out.text };
   if (out.blocks) {
-    return { mode, ...summarizeBlocks(out.blocks), text_fallback: truncate(out.text, 200) };
+    // `shows`: each block as the reader will see it (entities decoded where Slack decodes them),
+    // so the reviewer approves the characters that will appear, not just the block types.
+    return {
+      mode,
+      ...summarizeBlocks(out.blocks),
+      shows: out.blocks.flat().map((b) => truncate(blockDisplay(b), 200)),
+      text_fallback: truncate(out.text, 200),
+    };
   }
   return { mode, text: out.text };
 }
