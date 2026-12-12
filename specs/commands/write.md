@@ -48,7 +48,8 @@ help[1]:
   Review it, then post with `slack-axi draft send d_01H…` (or discard with `draft discard d_01H…`)
 ```
 
-In bot mode the echo shows `blocks: 7 in 1 chunk(s)` with each chunk's block types and the `text`
+In bot mode the echo shows `blocks: 7 in 1 chunk(s)` with each chunk's block types, `shows` (each
+block as the reader will see it, so `<id>` in a command reads `<id>`, not `&lt;id&gt;`) and the `text`
 fallback instead of the rendered text.
 
 A draft with attachments adds an `attachments` list (also under `--preview`). Its first message is
